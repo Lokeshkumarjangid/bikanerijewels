@@ -30,6 +30,10 @@ Route::middleware(['auth','admin'])->group(function () {
     Route::post('/user/status-change', [UserController::class, 'changeStatus'])->name('user.status.change');
     Route::resource('user', UserController::class);
 
+    //Mobile section only
+    Route::get('settings-mobile', [SettingController::class, 'settingmobile'])->name('settingmobile');
+    Route::post('settings-mobile-update', [SettingController::class, 'settingmobileupdate'])->name('settingmobileupdate');
+
     Route::resource('banner', BannerController::class);
     Route::get('settings', [SettingController::class, 'updatesetting'])->name('updatesetting');
     Route::get('mobile-first-page', [SettingController::class, 'mobilefirstpage'])->name('mobilefirstpage');

@@ -142,4 +142,56 @@ class SettingController extends Controller
 
         return back()->with('success', 'Mobile First Page Updated');
     }
+
+    function settingmobile(Request $request){
+       $data['setting'] = Settings::whereIn('key', ['mobile_collection_first', 'mobile_collection_secound', 'mobile_collection_third','mobile_collection_four','mobile_collection_five','mobile_collection_sex','mobile_banner_solt_first','mobile_banner_solt_secound','mobile_banner_solt_third'])->get();
+
+        return view('admin.settings.mobile',$data);
+    }
+
+    public function settingmobileupdate(Request $request,FileUploadService $fileService)
+    {
+        $request->validate([
+            'mobile_collection_first'  => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'mobile_collection_secound' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'mobile_collection_third'  => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'mobile_collection_four'   => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'mobile_collection_five'   => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'mobile_collection_sex'    => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+
+            'mobile_banner_solt_first'  => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'mobile_banner_solt_secound' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'mobile_banner_solt_third'  => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+        ]);
+
+       $images = [
+            'mobile_collection_first',
+            'mobile_collection_secound',
+            'mobile_collection_third',
+            'mobile_collection_four',
+            'mobile_collection_five',
+            'mobile_collection_sex',
+            'mobile_banner_solt_first',
+            'mobile_banner_solt_secound',
+            'mobile_banner_solt_third',
+        ];
+
+        foreach ($images as $key) {
+
+            if ($request->hasFile($key)) {
+
+                $path = $fileService->uploadSingle(
+                    $request->file($key),
+                    'mobile_pages'
+                );
+
+                Settings::updateOrCreate(
+                    ['key' => $key],
+                    ['value' => $path]
+                );
+            }
+        }
+
+        return redirect()->back()->with('success', 'Mobile settings updated successfully!');
+    }
 }

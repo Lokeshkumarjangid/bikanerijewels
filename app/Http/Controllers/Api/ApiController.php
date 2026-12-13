@@ -71,6 +71,27 @@ class ApiController extends Controller
         try {
             $user = auth()->user();
             $video = Settings::where('key','mob_home_video')->first();
+            $settingKeys = [
+                'mobile_collection_first',
+                'mobile_collection_secound',
+                'mobile_collection_third',
+                'mobile_collection_four',
+                'mobile_collection_five',
+                'mobile_collection_sex',
+                'mobile_banner_solt_first',
+                'mobile_banner_solt_secound',
+                'mobile_banner_solt_third'
+            ];
+
+            $bannerandcollection = Settings::whereIn('key', $settingKeys)
+                ->get()
+                ->mapWithKeys(function ($item) {
+                    return [
+                        $item->key => !empty($item->value)
+                            ? asset('storage/' . $item->value)
+                            : null
+                    ];
+                });
             $banners = Banners::select('banner_img_mob', 'sort_order', 'status')
                     ->where('status', 1)
                     ->orderBy('sort_order', 'asc')
@@ -86,6 +107,19 @@ class ApiController extends Controller
                 'message' => 'Category list',
                 'data' => [
                     'setting' => $video,
+                     'collection_tiles' => [
+                        'first' => $settings['mobile_collection_first'],
+                        'second' => $settings['mobile_collection_secound'],
+                        'third' => $settings['mobile_collection_third'],
+                        'four' => $settings['mobile_collection_four'],
+                        'five' => $settings['mobile_collection_five'],
+                        'six' => $settings['mobile_collection_sex'],
+                    ],
+                    'banner_slots' => [
+                        'first' => $settings['mobile_banner_solt_first'],
+                        'second' => $settings['mobile_banner_solt_secound'],
+                        'third' => $settings['mobile_banner_solt_third'],
+                    ],
                     'banners' => $banners,
                     'products' => $product
                 ]
