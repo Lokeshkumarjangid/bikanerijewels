@@ -107,18 +107,19 @@ class ApiController extends Controller
                 'message' => 'Category list',
                 'data' => [
                     'setting' => $video,
-                     'collection_tiles' => [
-                        'first' => $settings['mobile_collection_first'],
-                        'second' => $settings['mobile_collection_secound'],
-                        'third' => $settings['mobile_collection_third'],
-                        'four' => $settings['mobile_collection_four'],
-                        'five' => $settings['mobile_collection_five'],
-                        'six' => $settings['mobile_collection_sex'],
+                   'collection_tiles' => [
+                        'first' => $bannerandcollection['mobile_collection_first'] ?? null,
+                        'second' => $bannerandcollection['mobile_collection_secound'] ?? null,
+                        'third' => $bannerandcollection['mobile_collection_third'] ?? null,
+                        'four' => $bannerandcollection['mobile_collection_four'] ?? null,
+                        'five' => $bannerandcollection['mobile_collection_five'] ?? null,
+                        'six' => $bannerandcollection['mobile_collection_sex'] ?? null,
                     ],
+
                     'banner_slots' => [
-                        'first' => $settings['mobile_banner_solt_first'],
-                        'second' => $settings['mobile_banner_solt_secound'],
-                        'third' => $settings['mobile_banner_solt_third'],
+                        'first' => $bannerandcollection['mobile_banner_solt_first'] ?? null,
+                        'second' => $bannerandcollection['mobile_banner_solt_secound'] ?? null,
+                        'third' => $bannerandcollection['mobile_banner_solt_third'] ?? null,
                     ],
                     'banners' => $banners,
                     'products' => $product
