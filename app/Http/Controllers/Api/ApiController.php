@@ -10,6 +10,7 @@ use App\Http\Requests\WishlistRequest;
 use App\Http\Requests\RatingRequest;
 use App\Http\Requests\UserAddressRequest;
 use App\Http\Requests\ProductSearchRequest;
+use App\Http\Requests\BookingAppointmentRequest;
 use Illuminate\Http\Request;
 use App\Models\UserAddress;
 use App\Models\MobilePage;
@@ -21,6 +22,7 @@ use App\Models\Order;
 use App\Models\Custom;
 use App\Models\Wishlist;
 use App\Models\Rating;
+use App\Models\Contactus;
 use App\Models\Cms;
 use DateTime;
 
@@ -71,6 +73,7 @@ class ApiController extends Controller
         try {
             $user = auth()->user();
             $video = Settings::where('key','mob_home_video')->first();
+            $annoucementbar = Settings::where('key','mobile_annoucementbar')->first();
             $settingKeys = [
                 'mobile_collection_first',
                 'mobile_collection_secound',
@@ -122,7 +125,8 @@ class ApiController extends Controller
                         'third' => $bannerandcollection['mobile_banner_solt_third'] ?? null,
                     ],
                     'banners' => $banners,
-                    'products' => $product
+                    'products' => $product,
+                    'annoucementbar' => $annoucementbar ?? ''
                 ]
             ], 200);
 
@@ -207,7 +211,6 @@ class ApiController extends Controller
             ], 200);
 
         } catch (\Exception $e) {
-            dd($e);
             return response()->json([
                 'status' => false,
                 'message' => 'Something went wrong',
@@ -737,6 +740,27 @@ class ApiController extends Controller
                 'message' => 'Address deleted successfully',
             ], 200);
         } catch (\Exception $e) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Something went wrong',
+            ], 500);
+        }
+    }
+
+    function booking_appointment(BookingAppointmentRequest $request){
+       try {
+            $data = $request->validated();
+            $data['user_id'] = $user->id;
+            $custom = Contactus::create($data);
+
+            return response()->json([
+                'status' => true,
+                'message' => 'booking appointment submitted successfully',
+                'data' => $custom
+            ], 200);
+
+        } catch (\Exception $e) {
+            \Log::Info($e);
             return response()->json([
                 'status' => false,
                 'message' => 'Something went wrong',

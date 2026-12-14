@@ -194,4 +194,24 @@ class SettingController extends Controller
 
         return redirect()->back()->with('success', 'Mobile settings updated successfully!');
     }
+
+    function annoucementbar(){
+        $data['setting'] = Settings::where('key', 'mobile_annoucementbar')->first();
+
+        return view('admin.settings.annoucementbar',$data);
+    }
+
+    public function annoucementbarupdate(Request $request)
+    {
+        $request->validate([
+            'mobile_annoucementbar' => 'nullable|string'
+        ]);
+
+        Settings::updateOrCreate(
+            ['key' => 'mobile_annoucementbar'],
+            ['value' => $request->mobile_annoucementbar]
+        );
+
+        return redirect()->back()->with('success', 'Mobile Announcement Bar updated successfully.');
+    }
 }

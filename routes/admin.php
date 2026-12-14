@@ -34,6 +34,10 @@ Route::middleware(['auth','admin'])->group(function () {
     Route::get('settings-mobile', [SettingController::class, 'settingmobile'])->name('settingmobile');
     Route::post('settings-mobile-update', [SettingController::class, 'settingmobileupdate'])->name('settingmobileupdate');
 
+    //Annoucement bar
+    Route::get('annoucement-bar', [SettingController::class, 'annoucementbar'])->name('annoucementbar');
+    Route::post('annoucement-bar-update', [SettingController::class, 'annoucementbarupdate'])->name('annoucementbarupdate');
+
     Route::resource('banner', BannerController::class);
     Route::get('settings', [SettingController::class, 'updatesetting'])->name('updatesetting');
     Route::get('mobile-first-page', [SettingController::class, 'mobilefirstpage'])->name('mobilefirstpage');

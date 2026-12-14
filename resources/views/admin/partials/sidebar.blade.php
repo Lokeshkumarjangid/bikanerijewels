@@ -172,6 +172,13 @@
                     </a>
                 </li>
 
+                <li class="nav-item">
+                    <a href="{{route('annoucementbar')}}" class="nav-link">
+                        <i class="nav-icon fas fa-cog"></i>
+                        <p>Annoucement Bar</p>
+                    </a>
+                </li>
+
             </ul>
         </li>
           <li class="nav-item">
