@@ -750,7 +750,9 @@ class ApiController extends Controller
     function booking_appointment(BookingAppointmentRequest $request){
        try {
             $data = $request->validated();
-            $data['user_id'] = $user->id;
+            $user = auth()->user();
+            $data['user_id'] =$user->id;
+            $data['type'] =4;
             $custom = Contactus::create($data);
 
             return response()->json([

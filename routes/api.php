@@ -50,5 +50,5 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/delete-address/{id}', [ApiController::class, 'delete_address']);
 
     //Booking App...
-    Route::get('/booking-appointment', [ApiController::class, 'booking_appointment']);
+    Route::post('/booking-appointment', [ApiController::class, 'booking_appointment']);
 });
