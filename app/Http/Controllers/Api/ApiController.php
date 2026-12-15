@@ -126,7 +126,14 @@ class ApiController extends Controller
                     ],
                     'banners' => $banners,
                     'products' => $product,
-                    'annoucementbar' => $annoucementbar ?? ''
+                    'annoucementbar' => $annoucementbar ?? '',
+                    'social_url'=>[
+                        'instagram'=> 'https://www.instagram.com/bikanerijewelsmumbaillp/',
+                        'facebook'=>"https://www.facebook.com/profile.php?id=61588455300026",
+                        'pinterest' => "https://in.pinterest.com/bikanerijewelsmumbaillp/",
+                        'youtube'=>"https://www.youtube.com/@BikaneriJewelsmumbaillp",
+                        'linkedin' => 'https://www.linkedin.com/in/bikaneri-jewels-5747323a8/'
+                    ]
                 ]
             ], 200);
 
