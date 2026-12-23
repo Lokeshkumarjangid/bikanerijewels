@@ -51,4 +51,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     //Booking App...
     Route::post('/booking-appointment', [ApiController::class, 'booking_appointment']);
+
+    //collection page api
+    Route::get('/collection-get/{id}', [ApiController::class, 'collection_get']);
 });

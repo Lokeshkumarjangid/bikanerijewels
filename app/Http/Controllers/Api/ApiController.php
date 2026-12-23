@@ -776,5 +776,39 @@ class ApiController extends Controller
             ], 500);
         }
     }
+
+    function collection_get(Request $request, $id){
+        try {
+            $user = auth()->user();
+            $data = $request->validated();
+            $data['user_id'] = $user->id;
+            if($request->delivery_date){
+                $deliverydate=DateTime::createFromFormat('d/m/Y', $request->delivery_date);
+                $data['delivery_date'] = $deliverydate->format('Y-m-d');
+            }
+            
+            // Handle custom image upload
+            if ($request->hasFile('custom_image')) {
+                $fileUploadService = new FileUploadService();
+                $imagePath = $fileUploadService->uploadSingle($request->file('custom_image'), 'custom_jewellery');
+                $data['custom_image'] = $imagePath;
+            }
+            
+            $custom = Custom::create($data);
+
+            return response()->json([
+                'status' => true,
+                'message' => 'Custom jewellery request submitted successfully',
+                'data' => $custom
+            ], 200);
+
+        } catch (\Exception $e) {
+            \Log::Info($e);
+            return response()->json([
+                'status' => false,
+                'message' => 'Something went wrong',
+            ], 500);
+        }
+    }
     
 }
