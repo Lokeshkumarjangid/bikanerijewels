@@ -41,7 +41,7 @@ class CollectionController extends Controller
      */
     public function create()
     {
-        $category = Category::where('status','1')->where('type','house_bikane')->get();
+        $category = Category::where('status','1')->where('type','house_bikaneri')->get();
         return view('admin.collection.create', compact('category'));
     }
 
